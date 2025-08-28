@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Berdandan Barbie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ffc0cb, #f8b3d0, #f0a8d5);
+            overflow: hidden;
+        }
+        .title-font {
+            font-family: 'Pacifico', cursive;
+        }
+        .game-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: auto;
+            height: 100vh;
+        }
+        .barbie-area {
+            position: relative;
+            width: 350px;
+            height: 600px;
+            flex-shrink: 0;
+        }
+        .barbie-base, .clothing-item {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: auto;
+            pointer-events: none;
+        }
+        .wardrobe {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 100%;
+            max-width: 600px;
+            overflow-y: auto;
+            max-height: calc(100vh - 4rem);
+        }
+        .wardrobe::-webkit-scrollbar {
+            width: 8px;
+        }
+        .wardrobe::-webkit-scrollbar-track {
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 10px;
+        }
+        .wardrobe::-webkit-scrollbar-thumb {
+            background-color: #f472b6;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        .category-title {
+            font-family: 'Pacifico', cursive;
+            color: #ec4899;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1rem;
+        }
+        .item {
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            border: 2px solid #f9a8d4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+        }
+        .item img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        .reset-button {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            background-color: #ec4899;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-top: 1.5rem;
+        }
+        .reset-button:hover {
+            background-color: #db2777;
+            transform: translateY(-2px);
+        }
+
+        /* Positioning for clothing items */
+        #dress-layer { top: 130px; }
+        #top-layer { top: 140px; }
+        #bottom-layer { top: 280px; }
+        #shoes-layer { top: 520px; }
+        #accessory-layer { top: 40px; }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .game-container {
+                flex-direction: column;
+                align-items: center;
+                height: auto;
+                overflow-y: auto;
+            }
+            .barbie-area {
+                width: 300px;
+                height: 515px;
+                margin-bottom: 1rem;
+            }
+            .wardrobe {
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <h1 class="text-5xl md:text-6xl text-white title-font mb-4 text-center" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+        Barbie Dress-Up
+    </h1>
+
+    <div class="game-container">
+        <!-- Barbie Doll Area -->
+        <div class="barbie-area">
+            <img src="https://placehold.co/350x600/fde4e4/fde4e4?text=+" alt="Boneka Barbie" class="barbie-base" id="barbie-doll">
+            <!-- Layers for clothes -->
+            <img id="dress-layer" class="clothing-item" src="" alt="">
+            <img id="top-layer" class="clothing-item" src="" alt="">
+            <img id="bottom-layer" class="clothing-item" src="" alt="">
+            <img id="shoes-layer" class="clothing-item" src="" alt="">
+            <img id="accessory-layer" class="clothing-item" src="" alt="">
+        </div>
+
+        <!-- Wardrobe Area -->
+        <div class="wardrobe">
+            <!-- Dresses -->
+            <div>
+                <h2 class="category-title">Gaun</h2>
+                <div class="item-grid">
+                    <div class="item" onclick="changeClothing('dress', 'https://placehold.co/350x600/f472b6/ffffff?text=Gaun+Pink')"><img src="https://placehold.co/80x80/f472b6/ffffff?text=Gaun" alt="Gaun Pink"></div>
+                    <div class="item" onclick="changeClothing('dress', 'https://placehold.co/350x600/60a5fa/ffffff?text=Gaun+Biru')"><img src="https://placehold.co/80x80/60a5fa/ffffff?text=Gaun" alt="Gaun Biru"></div>
+                    <div class="item" onclick="changeClothing('dress', 'https://placehold.co/350x600/facc15/ffffff?text=Gaun+Emas')"><img src="https://placehold.co/80x80/facc15/ffffff?text=Gaun" alt="Gaun Emas"></div>
+                </div>
+            </div>
+
+            <!-- Tops -->
+            <div class="mt-6">
+                <h2 class="category-title">Atasan</h2>
+                <div class="item-grid">
+                    <div class="item" onclick="changeClothing('top', 'https://placehold.co/350x600/ec4899/ffffff?text=Atasan+Pink')"><img src="https://placehold.co/80x80/ec4899/ffffff?text=Atasan" alt="Atasan Pink"></div>
+                    <div class="item" onclick="changeClothing('top', 'https://placehold.co/350x600/a78bfa/ffffff?text=Atasan+Ungu')"><img src="https://placehold.co/80x80/a78bfa/ffffff?text=Atasan" alt="Atasan Ungu"></div>
+                    <div class="item" onclick="changeClothing('top', 'https://placehold.co/350x600/ffffff/333333?text=Atasan+Putih')"><img src="https://placehold.co/80x80/ffffff/333333?text=Atasan" alt="Atasan Putih"></div>
+                </div>
+            </div>
+
+            <!-- Bottoms -->
+            <div class="mt-6">
+                <h2 class="category-title">Bawahan</h2>
+                <div class="item-grid">
+                    <div class="item" onclick="changeClothing('bottom', 'https://placehold.co/350x600/38bdf8/ffffff?text=Rok+Denim')"><img src="https://placehold.co/80x80/38bdf8/ffffff?text=Rok" alt="Rok Denim"></div>
+                    <div class="item" onclick="changeClothing('bottom', 'https://placehold.co/350x600/f9a8d4/ffffff?text=Rok+Pink')"><img src="https://placehold.co/80x80/f9a8d4/ffffff?text=Rok" alt="Rok Pink"></div>
+                    <div class="item" onclick="changeClothing('bottom', 'https://placehold.co/350x600/1f2937/ffffff?text=Celana+Hitam')"><img src="https://placehold.co/80x80/1f2937/ffffff?text=Celana" alt="Celana Hitam"></div>
+                </div>
+            </div>
+            
+            <!-- Shoes -->
+            <div class="mt-6">
+                <h2 class="category-title">Sepatu</h2>
+                <div class="item-grid">
+                    <div class="item" onclick="changeClothing('shoes', 'https://placehold.co/350x600/ec4899/ffffff?text=Sepatu+Pink')"><img src="https://placehold.co/80x80/ec4899/ffffff?text=Sepatu" alt="Sepatu Pink"></div>
+                    <div class="item" onclick="changeClothing('shoes', 'https://placehold.co/350x600/f59e0b/ffffff?text=Sepatu+Oranye')"><img src="https://placehold.co/80x80/f59e0b/ffffff?text=Sepatu" alt="Sepatu Oranye"></div>
+                    <div class="item" onclick="changeClothing('shoes', 'https://placehold.co/350x600/8b5cf6/ffffff?text=Sepatu+Ungu')"><img src="https://placehold.co/80x80/8b5cf6/ffffff?text=Sepatu" alt="Sepatu Ungu"></div>
+                </div>
+            </div>
+            
+            <!-- Accessories -->
+            <div class="mt-6">
+                <h2 class="category-title">Aksesoris</h2>
+                <div class="item-grid">
+                    <div class="item" onclick="changeClothing('accessory', 'https://placehold.co/350x600/fbbf24/ffffff?text=Topi')"><img src="https://placehold.co/80x80/fbbf24/ffffff?text=Topi" alt="Topi"></div>
+                    <div class="item" onclick="changeClothing('accessory', 'https://placehold.co/350x600/ef4444/ffffff?text=Tas')"><img src="https://placehold.co/80x80/ef4444/ffffff?text=Tas" alt="Tas"></div>
+                    <div class="item" onclick="changeClothing('accessory', 'https://placehold.co/350x600/22c55e/ffffff?text=Kalung')"><img src="https://placehold.co/80x80/22c55e/ffffff?text=Kalung" alt="Kalung"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <button id="reset-button" class="reset-button">Ulangi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mendapatkan elemen-elemen layer pakaian
+        const dressLayer = document.getElementById('dress-layer');
+        const topLayer = document.getElementById('top-layer');
+        const bottomLayer = document.getElementById('bottom-layer');
+        const shoesLayer = document.getElementById('shoes-layer');
+        const accessoryLayer = document.getElementById('accessory-layer');
+        const resetButton = document.getElementById('reset-button');
+
+        // Fungsi untuk mengganti pakaian
+        function changeClothing(type, imageUrl) {
+            // Membuat URL transparan untuk melepas pakaian
+            const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+            switch (type) {
+                case 'dress':
+                    // Jika gaun yang sama diklik lagi, lepas gaunnya
+                    dressLayer.src = dressLayer.src.includes(imageUrl) ? transparentPixel : imageUrl;
+                    // Saat memakai gaun, lepas atasan dan bawahan
+                    if (!dressLayer.src.includes(transparentPixel)) {
+                        topLayer.src = transparentPixel;
+                        bottomLayer.src = transparentPixel;
+                    }
+                    break;
+                case 'top':
+                    topLayer.src = topLayer.src.includes(imageUrl) ? transparentPixel : imageUrl;
+                    // Saat memakai atasan, lepas gaun
+                    if (!topLayer.src.includes(transparentPixel)) {
+                        dressLayer.src = transparentPixel;
+                    }
+                    break;
+                case 'bottom':
+                    bottomLayer.src = bottomLayer.src.includes(imageUrl) ? transparentPixel : imageUrl;
+                     // Saat memakai bawahan, lepas gaun
+                    if (!bottomLayer.src.includes(transparentPixel)) {
+                        dressLayer.src = transparentPixel;
+                    }
+                    break;
+                case 'shoes':
+                    shoesLayer.src = shoesLayer.src.includes(imageUrl) ? transparentPixel : imageUrl;
+                    break;
+                case 'accessory':
+                    accessoryLayer.src = accessoryLayer.src.includes(imageUrl) ? transparentPixel : imageUrl;
+                    break;
+            }
+        }
+
+        // Fungsi untuk mereset semua pakaian
+        resetButton.addEventListener('click', () => {
+            const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+            dressLayer.src = transparentPixel;
+            topLayer.src = transparentPixel;
+            bottomLayer.src = transparentPixel;
+            shoesLayer.src = transparentPixel;
+            accessoryLayer.src = transparentPixel;
+        });
+    </script>
+
+</body>
+</html>
+n
